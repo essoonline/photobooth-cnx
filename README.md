@@ -14,11 +14,10 @@ npm run check    # ตรวจ TypeScript/Astro
 
 ## โครงสร้าง
 
-- `src/pages/` — หน้า `/`, `/packages`, `/faq`, `/blog`, `/blog/[slug]`, `/404`
-- `src/components/` — Header, Hero, Services, Steps, Gallery, Packages, Reviews, Faq, Cta, Footer
-- `src/content/blog/` — บทความ Markdown (content collection)
-- `src/data/site.ts` — ข้อมูลธุรกิจ แพ็กเกจ รีวิว คำถามที่พบบ่อย
-- `src/lib/media.ts` — ช่องรูปที่ตรวจไฟล์จริงอัตโนมัติ (ยังใช้ placeholder)
+- `src/pages/` — หน้า `/` (landing page เดียว) และ `/404`
+- `src/components/` — Header, Hero, Services, Steps, Gallery, Packages, Reviews, Cta, Footer
+- `src/data/site.ts` — ข้อมูลธุรกิจ แพ็กเกจ รีวิว และคำถามที่พบบ่อย (สำรองไว้ใช้ภายหลัง)
+- `src/lib/media.ts` — ช่องรูปที่ตรวจไฟล์จริงอัตโนมัติ (ใส่ภาพจริงแล้ว)
 - `IMAGE-GUIDE.md` — วิธีใส่รูปจริงภายหลังโดยไม่ต้องแก้โค้ด
 - `src/styles/global.css` — design tokens และสไตล์กลาง
 - `public/` — logo.png (โลโก้ที่ได้รับ), favicon, og.png, robots.txt

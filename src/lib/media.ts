@@ -2,11 +2,11 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * Image slots — drop real photos into `public/images/` later, no code changes.
+ * Image slots — real photos live in `public/images/`.
  *
- * We intentionally do NOT pull images from the old website. Every photo area
- * renders a local CSS placeholder until a file with one of the names below
- * exists at build time. Supported extensions: jpg, jpeg, png, webp, avif.
+ * Current photos come from the brand's Facebook Page and are stored locally;
+ * nothing is hotlinked. Replace a file with the same base name (any supported
+ * extension) and rebuild, no code changes needed.
  */
 const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'avif'] as const;
 

@@ -8,13 +8,11 @@ import Steps from '../components/Steps.astro';
 import Gallery from '../components/Gallery.astro';
 import Packages from '../components/Packages.astro';
 import Reviews from '../components/Reviews.astro';
-import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import { site } from '../data/site';
 import {
   localBusinessSchema,
   websiteSchema,
-  faqSchema,
   serviceSchema,
 } from '../lib/schema';
 
@@ -27,7 +25,7 @@ const description =
   title={title}
   description={description}
   path="/"
-  schema={[localBusinessSchema(), websiteSchema(), serviceSchema(), faqSchema()]}
+  schema={[localBusinessSchema(), websiteSchema(), serviceSchema()]}
 >
   <Header slot="header" />
   <Footer slot="footer" />
@@ -58,16 +56,14 @@ const description =
           ทำให้ photobooth ไม่ใช่แค่กิจกรรมเสริม แต่เป็นส่วนหนึ่งของความทรงจำที่แขกพูดถึงไปอีกนาน
         </p>
         <ul class="seo-links">
-          <li><a href="/packages">ดูราคาแพ็กเกจ photobooth ทั้งหมด →</a></li>
-          <li><a href="/blog/photobooth-wedding-chiangmai-price">เช่า photobooth งานแต่ง ราคาเท่าไหร่ เลือกแบบไหนคุ้ม →</a></li>
-          <li><a href="/blog/photobooth-wedding-themes">10 ไอเดียธีม photobooth งานแต่งที่แขกชอบ →</a></li>
-          <li><a href="/faq">คำถามที่พบบ่อยเกี่ยวกับการจอง →</a></li>
+          <li><a href="#packages">ดูราคาแพ็กเกจ photobooth และสิ่งที่รวมอยู่ →</a></li>
+          <li><a href="#reviews">อ่านรีวิวจากลูกค้าจริง →</a></li>
+          <li><a href="#contact">ปรึกษาและขอใบเสนอราคาฟรี →</a></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <Faq limit={6} />
   <Cta />
 </Base>
 

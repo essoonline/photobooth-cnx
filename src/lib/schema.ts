@@ -1,4 +1,4 @@
-import { site, packages, faqs, services } from '../data/site';
+import { site, packages, services } from '../data/site';
 
 const abs = (path: string) => new URL(path, site.url).href;
 
@@ -63,7 +63,7 @@ export function localBusinessSchema() {
       price: pkg.price,
       priceCurrency: 'THB',
       availability: 'https://schema.org/InStock',
-      url: abs('/packages'),
+      url: abs('/#packages'),
     })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -86,18 +86,6 @@ export function websiteSchema() {
     description: site.description,
     inLanguage: 'th-TH',
     publisher: { '@id': `${site.url}/#business` },
-  };
-}
-
-export function faqSchema(items = faqs) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
-    })),
   };
 }
 
@@ -130,7 +118,7 @@ export function serviceSchema() {
       highPrice: Math.max(...packages.map((p) => p.price)),
       priceCurrency: 'THB',
       offerCount: packages.length,
-      url: abs('/packages'),
+      url: abs('/#packages'),
     },
   };
 }
