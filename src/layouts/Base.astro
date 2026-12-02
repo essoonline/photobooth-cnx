@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, assetPath } from '../data/site';
 
 export interface Props {
   title: string;
@@ -24,8 +24,8 @@ const {
   publishedTime,
 } = Astro.props;
 
-const canonical = new URL(path, site.url).href;
-const ogImage = new URL(image, site.url).href;
+const canonical = path === '/' ? `${site.url}/` : `${site.url}${path}`;
+const ogImage = `${site.url}${image}`;
 const pageTitle = path === '/' ? title : `${title} | ${site.name}`;
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
@@ -62,9 +62,9 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={assetPath('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={assetPath('/favicon.svg')} />
+    <link rel="sitemap" href={assetPath('/sitemap-index.xml')} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

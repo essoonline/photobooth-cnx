@@ -1,13 +1,13 @@
 ---
-import { site, navLinks } from '../data/site';
+import { site, navLinks, assetPath } from '../data/site';
 ---
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label={`${site.name} — หน้าแรก`}>
+    <a class="brand" href={assetPath('/')} aria-label={`${site.name} — หน้าแรก`}>
       <img
         class="brand-logo"
-        src="/logo.png"
+        src={assetPath('/logo.png')}
         alt="Photobooth Chiangmai"
         width="480"
         height="169"

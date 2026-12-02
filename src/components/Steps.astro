@@ -1,5 +1,5 @@
 ---
-import { steps } from '../data/site';
+import { steps, assetPath } from '../data/site';
 ---
 
 <section class="section section--ink steps" id="steps" aria-labelledby="steps-title">
@@ -25,7 +25,7 @@ import { steps } from '../data/site';
         <strong>ยังไม่แน่ใจว่าต้องใช้กี่ชั่วโมง?</strong>
         ส่งจำนวนแขกกับช่วงเวลางานมาให้ทีมช่วยแนะนำได้ฟรี
       </p>
-      <a class="btn btn--light" href="/#contact">ปรึกษาฟรี</a>
+      <a class="btn btn--light" href={`${assetPath('/')}#contact`}>ปรึกษาฟรี</a>
     </div>
   </div>
 </section>

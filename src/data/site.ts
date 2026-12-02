@@ -1,10 +1,19 @@
+// Deploy target comes from astro.config.mjs (site + base), so the site works
+// both under /photobooth-cnx/ on GitHub Pages and at a custom domain root.
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+/** Absolute URL of the deployed site root, with no trailing slash. */
+export const siteUrl = `${String(import.meta.env.SITE).replace(/\/$/, '')}${basePath}`;
+/** Prefix a root-relative path (e.g. "/logo.png") with the deploy base path. */
+export const assetPath = (path: string) =>
+  `${basePath}${path.startsWith('/') ? path : `/${path}`}`;
+
 export const site = {
   name: 'Photobooth Chiangmai',
   legalName: 'Photobooth Chiangmai by SNAP a FOTO',
   tagline: 'Photobooth เชียงใหม่ ภาพพิมพ์ทันใจใน 10 วินาที',
   description:
     'เช่า Photobooth เชียงใหม่ สำหรับงานแต่งงาน งานบริษัท และปาร์ตี้ พร็อพ 100+ ชิ้น ฉากหลัง 22 สไตล์ ภาพพิมพ์ไม่จำกัด พร้อมทีมงานดูแลหน้างาน เริ่มต้น 8,900 บาท',
-  url: 'https://www.xn--m3cgfs6k0bb1d.com',
+  url: siteUrl,
   locale: 'th_TH',
   lang: 'th',
   phoneNote: 'ติดต่อผ่าน LINE หรือ Facebook',
@@ -30,11 +39,11 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { href: '/#services', label: 'บริการ' },
-  { href: '/#steps', label: 'ขั้นตอน' },
-  { href: '/#gallery', label: 'ผลงาน' },
-  { href: '/#packages', label: 'แพ็กเกจ' },
-  { href: '/#reviews', label: 'รีวิว' },
+  { href: `${assetPath('/')}#services`, label: 'บริการ' },
+  { href: `${assetPath('/')}#steps`, label: 'ขั้นตอน' },
+  { href: `${assetPath('/')}#gallery`, label: 'ผลงาน' },
+  { href: `${assetPath('/')}#packages`, label: 'แพ็กเกจ' },
+  { href: `${assetPath('/')}#reviews`, label: 'รีวิว' },
 ] as const;
 
 export type Service = {

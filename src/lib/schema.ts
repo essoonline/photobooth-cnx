@@ -1,6 +1,6 @@
 import { site, packages, services } from '../data/site';
 
-const abs = (path: string) => new URL(path, site.url).href;
+const abs = (path: string) => `${site.url}${path}`;
 
 export function localBusinessSchema() {
   return {

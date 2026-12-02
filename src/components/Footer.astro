@@ -1,15 +1,15 @@
 ---
-import { site, navLinks } from '../data/site';
+import { site, navLinks, assetPath } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="/" aria-label={`${site.name} — หน้าแรก`}>
+      <a class="brand" href={assetPath('/')} aria-label={`${site.name} — หน้าแรก`}>
         <img
           class="brand-logo"
-          src="/logo.png"
+          src={assetPath('/logo.png')}
           alt="Photobooth Chiangmai"
           width="480"
           height="169"

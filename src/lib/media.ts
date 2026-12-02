@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { assetPath } from '../data/site';
 
 /**
  * Image slots — real photos live in `public/images/`.
@@ -14,7 +15,7 @@ export function publicImage(baseName: string): string | undefined {
   for (const ext of EXTENSIONS) {
     const relative = `images/${baseName}.${ext}`;
     if (existsSync(join(process.cwd(), 'public', relative))) {
-      return `/${relative}`;
+      return assetPath(`/${relative}`);
     }
   }
   return undefined;

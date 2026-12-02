@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { assetPath } from '../data/site';
 ---
 
 <Base
@@ -19,8 +20,8 @@ import Footer from '../components/Footer.astro';
       <h1>ไม่พบหน้าที่คุณกำลังมองหา</h1>
       <p class="lede">ลิงก์อาจถูกย้ายหรือพิมพ์ไม่ถูกต้อง กลับไปเริ่มที่หน้าแรกได้เลย</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href="/">กลับหน้าแรก</a>
-        <a class="btn btn--ghost" href="/#packages">ดูแพ็กเกจ</a>
+        <a class="btn btn--primary" href={assetPath('/')}>กลับหน้าแรก</a>
+        <a class="btn btn--ghost" href={`${assetPath('/')}#packages`}>ดูแพ็กเกจ</a>
       </div>
     </div>
   </section>
