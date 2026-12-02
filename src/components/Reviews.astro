@@ -1,0 +1,182 @@
+---
+import { reviews, site } from '../data/site';
+---
+
+<section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div class="section-head reveal">
+        <span class="eyebrow">รีวิวลูกค้า</span>
+        <h2 class="h2" id="reviews-title">เสียงจาก <span class="accent">งานจริง</span></h2>
+        <p class="lede">
+          รีวิว 100% จากลูกค้าจริงบน Facebook และ Google · 29 รีวิวบน Facebook
+        </p>
+      </div>
+
+      <div class="rating-card reveal" aria-label="คะแนน 5 จาก 5 ดาว จาก 29 รีวิว">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <strong>5.0 / 5</strong>
+        <span>จาก 29 รีวิวบน Facebook</span>
+      </div>
+    </div>
+
+    <ul class="review-grid">
+      {reviews.map((r) => (
+        <li class="review reveal">
+          <span class="quote-mark" aria-hidden="true">”</span>
+          <span class="stars stars--sm" aria-hidden="true">★★★★★</span>
+          <blockquote>{r.quote}</blockquote>
+          <footer>
+            <span class="avatar" aria-hidden="true">{r.name.slice(0, 1)}</span>
+            <div>
+              <cite>{r.name}</cite>
+              <span class="review-meta">รีวิวจาก {r.source} · {r.occasion}</span>
+            </div>
+          </footer>
+        </li>
+      ))}
+    </ul>
+
+    <p class="reviews-link reveal">
+      <a class="link-arrow" href={site.facebookUrl} target="_blank" rel="noopener">
+        ดูรีวิวทั้งหมดบน Facebook
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    background: var(--cream);
+  }
+
+  .reviews-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .rating-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 1.1rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--plum-deep);
+    color: #fff;
+    box-shadow: var(--shadow-md);
+    min-width: 13rem;
+  }
+
+  .rating-card strong {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    letter-spacing: -0.02em;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+
+  .rating-card span:last-child {
+    font-size: 0.76rem;
+    color: #bda8c6;
+  }
+
+  .stars {
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    font-size: 0.95rem;
+  }
+
+  .stars--sm {
+    font-size: 0.85rem;
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: clamp(2.2rem, 4vw, 3rem);
+  }
+
+  .review {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.8rem 1.7rem 1.5rem;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .quote-mark {
+    position: absolute;
+    top: 0.6rem;
+    right: 1.4rem;
+    font-family: Georgia, serif;
+    font-size: 4.4rem;
+    line-height: 1;
+    color: color-mix(in srgb, var(--flash) 18%, transparent);
+    pointer-events: none;
+  }
+
+  .review blockquote {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    flex: 1;
+  }
+
+  .review footer {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line);
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--flash-soft);
+    color: var(--flash-deep);
+    font-family: var(--font-display);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .review cite {
+    display: block;
+    font-style: normal;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .review-meta {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .reviews-link {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 860px) {
+    .review-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

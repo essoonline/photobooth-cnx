@@ -1,0 +1,166 @@
+---
+import { faqs, site } from '../data/site';
+
+export interface Props {
+  limit?: number;
+  showAllLink?: boolean;
+}
+const { limit, showAllLink = true } = Astro.props;
+const items = limit ? faqs.slice(0, limit) : faqs;
+---
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="faq-intro reveal">
+      <span class="eyebrow">คำถามที่พบบ่อย</span>
+      <h2 class="h2" id="faq-title">มีคำถาม? <span class="accent">เรามีคำตอบ</span></h2>
+      <p class="lede">
+        รวมคำถามที่ลูกค้าถามบ่อยที่สุดเรื่องการจอง photobooth
+        ถ้ายังไม่เจอคำตอบ ทักหาเราได้ตลอด 24 ชม.
+      </p>
+
+      <div class="faq-contact">
+        <p>คุยกับทีมโดยตรง</p>
+        <a class="btn btn--primary" href={site.lineUrl} target="_blank" rel="noopener">LINE {site.lineId}</a>
+        {showAllLink && <a class="link-arrow" href="/faq">อ่านคำถามทั้งหมด</a>}
+      </div>
+    </div>
+
+    <ul class="faq-list">
+      {items.map((item) => (
+        <li class="reveal">
+          <details class="faq-item">
+            <summary>
+              <span>{item.q}</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-answer"><p>{item.a}</p></div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--paper);
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .faq-intro {
+    position: sticky;
+    top: 6.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+
+  .faq-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    width: 100%;
+  }
+
+  .faq-contact p {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .faq-contact .btn {
+    align-self: flex-start;
+  }
+
+  .faq-contact .link-arrow {
+    align-self: flex-start;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--cream);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .faq-item[open] {
+    background: #fff;
+    border-color: color-mix(in srgb, var(--flash) 30%, var(--line));
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.3rem;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    list-style: none;
+    line-height: 1.5;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    background: var(--flash-soft);
+    color: var(--flash-deep);
+    flex-shrink: 0;
+    transition: transform 0.25s ease, background 0.25s;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: var(--flash);
+    color: #fff;
+  }
+
+  .faq-answer {
+    padding: 0 1.3rem 1.2rem;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 900px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .faq-intro {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+/**
+ * PhotoSlot — renders a real <img> only when a photo file exists.
+ *
+ * Photos are optional: `src` is undefined until a file named in
+ * IMAGE-GUIDE.md (e.g. public/images/hero-a.jpg) is present.
+ * When absent, nothing is rendered and the parent's CSS placeholder
+ * (gradient/silhouette) shows through unchanged.
+ */
+interface Props {
+  src?: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  class: className,
+  loading = "lazy",
+  fetchpriority,
+} = Astro.props;
+---
+
+{
+  src && (
+    <img
+      class:list={["photo-cover", className]}
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
+      fetchpriority={fetchpriority}
+    />
+  )
+}

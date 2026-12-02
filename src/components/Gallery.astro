@@ -1,0 +1,245 @@
+---
+import { gallery } from '../data/site';
+import { galleryPhotos } from '../lib/media';
+import PhotoSlot from './PhotoSlot.astro';
+
+const items = gallery.map((item, index) => ({ ...item, src: galleryPhotos[index] }));
+
+const toneClass: Record<string, string> = {
+  cream: 'tone-cream',
+  rose: 'tone-rose',
+  plum: 'tone-plum',
+  night: 'tone-night',
+  gold: 'tone-gold',
+  sage: 'tone-sage',
+};
+---
+
+<section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div class="section-head reveal">
+        <span class="eyebrow">ผลงานของเรา</span>
+        <h2 class="h2" id="gallery-title">ทุกงานคือ <span class="accent">โมเมนต์ที่เราจดจำ</span></h2>
+        <p class="lede">
+          จากงานแต่งงาน งานบริษัท ไปจนถึงปาร์ตี้สังสรรค์ เราพร้อมทุกโอกาส
+          และออกแบบกรอบภาพให้เข้ากับธีมงานของคุณได้เสมอ
+        </p>
+      </div>
+      <p class="gallery-note reveal">
+        ตัวอย่างภาพจริงจากงานของคุณจะถูกส่งให้ดูก่อนตัดสินใจจองได้
+      </p>
+    </div>
+
+    <ul class="gallery-grid">
+      {items.map((item, i) => (
+        <li class={`polaroid reveal ${toneClass[item.tone]}`} style={`--r:${((i % 3) - 1) * 1.4}deg`}>
+          <div
+            class:list={['polaroid-photo', item.src && 'has-photo']}
+            role={item.src ? undefined : 'img'}
+            aria-label={item.src ? undefined : `ตัวอย่างฉาก photobooth: ${item.title}`}
+          >
+            <PhotoSlot
+              src={item.src}
+              alt={`ภาพงาน photobooth: ${item.title} — ${item.meta}`}
+              width={1200}
+              height={900}
+            />
+            <span class="polaroid-shine" aria-hidden="true"></span>
+            <span class="polaroid-silhouette" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+          </div>
+          <div class="polaroid-caption">
+            <strong>{item.title}</strong>
+            <span>{item.meta}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="gallery-disclaimer reveal">
+      * ภาพในส่วนนี้เป็นภาพตัวอย่างสำหรับจัดวางเลย์เอาต์ จะอัปเดตเป็นภาพจริงจากงานของคุณภายหลัง
+    </p>
+  </div>
+</section>
+
+<style>
+  .gallery {
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .gallery-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .gallery-note {
+    max-width: 19rem;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold);
+    flex-shrink: 0;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.2rem, 2.6vw, 2rem);
+    margin-top: clamp(2.4rem, 5vw, 3.6rem);
+    padding: 0.6rem;
+  }
+
+  .polaroid {
+    background: #fff;
+    padding: 0.8rem 0.8rem 0.4rem;
+    border-radius: 6px;
+    box-shadow: 0 22px 40px -26px rgb(32 10 38 / 55%), 0 2px 6px rgb(32 10 38 / 8%);
+    transform: rotate(var(--r, 0deg));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .polaroid:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.015);
+    box-shadow: 0 34px 60px -30px rgb(32 10 38 / 55%);
+  }
+
+  .polaroid-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+
+  .polaroid-photo.has-photo .polaroid-silhouette {
+    display: none;
+  }
+
+  .polaroid-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 30%) 0.6px, transparent 0.6px);
+    background-size: 5px 5px;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+    z-index: 2;
+  }
+
+  .polaroid-shine {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(90% 70% at 25% 15%, rgb(255 255 255 / 30%), transparent 55%);
+    z-index: 1;
+  }
+
+  .polaroid-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    opacity: 0.55;
+    z-index: 1;
+  }
+
+  .polaroid-silhouette i {
+    display: block;
+    width: 2.4rem;
+    border-radius: 40% 40% 6% 6%;
+    background: rgb(255 255 255 / 35%);
+    backdrop-filter: blur(2px);
+  }
+
+  .polaroid-silhouette i:nth-child(1) {
+    height: 4.2rem;
+  }
+
+  .polaroid-silhouette i:nth-child(2) {
+    height: 5.4rem;
+    width: 2.9rem;
+  }
+
+  .polaroid-silhouette i:nth-child(3) {
+    height: 4.5rem;
+  }
+
+  .polaroid-caption {
+    display: flex;
+    flex-direction: column;
+    padding: 0.65rem 0.35rem 0.5rem;
+    line-height: 1.4;
+  }
+
+  .polaroid-caption strong {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .polaroid-caption span {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  /* Tones */
+  .tone-cream .polaroid-photo {
+    background: linear-gradient(150deg, #fbf1df 0%, #eed9ba 55%, #c9a98a 100%);
+  }
+
+  .tone-rose .polaroid-photo {
+    background: linear-gradient(150deg, #ffe9ef 0%, #f2b7c8 50%, #b96a86 100%);
+  }
+
+  .tone-plum .polaroid-photo {
+    background: linear-gradient(150deg, #4a1d56 0%, #7c3570 55%, #d07a8c 100%);
+  }
+
+  .tone-night .polaroid-photo {
+    background: linear-gradient(150deg, #171026 0%, #3d1b58 50%, #b22e6b 100%);
+  }
+
+  .tone-gold .polaroid-photo {
+    background: linear-gradient(150deg, #f8e3b4 0%, #dfae66 50%, #8c5a3c 100%);
+  }
+
+  .tone-sage .polaroid-photo {
+    background: linear-gradient(150deg, #eef1e2 0%, #c2ccae 50%, #7f8f6d 100%);
+  }
+
+  .gallery-disclaimer {
+    margin-top: 1.8rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    .gallery-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      max-width: 24rem;
+      margin-inline: auto;
+    }
+  }
+</style>

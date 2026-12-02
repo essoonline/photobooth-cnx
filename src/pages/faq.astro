@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { faqs, site } from '../data/site';
+import { breadcrumbSchema, faqSchema, localBusinessSchema } from '../lib/schema';
+
+const title = 'คำถามที่พบบ่อยเกี่ยวกับการจอง Photobooth เชียงใหม่';
+const description =
+  'รวมคำตอบเรื่องการจอง photobooth เชียงใหม่: ถ่ายได้กี่รูป จองล่วงหน้ากี่วัน ใช้พื้นที่เท่าไหร่ พร็อพมีอะไรบ้าง ยกเลิกหรือเลื่อนวันได้ไหม และราคารวมอะไรบ้าง';
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/faq"
+  schema={[
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'หน้าแรก', path: '/' },
+      { name: 'คำถามที่พบบ่อย', path: '/faq' },
+    ]),
+    localBusinessSchema(),
+  ]}
+>
+  <Header slot="header" />
+  <Footer slot="footer" />
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="เส้นทางนำทาง">
+        <a href="/">หน้าแรก</a><span aria-hidden="true">/</span><span aria-current="page">คำถามที่พบบ่อย</span>
+      </nav>
+      <span class="eyebrow">FAQ</span>
+      <h1>คำถามที่พบบ่อย<br />เรื่องการจอง <span class="accent">Photobooth</span></h1>
+      <p class="lede">
+        รวมทุกคำถามที่ลูกค้าถามบ่อยที่สุดเรื่องการจอง photobooth ในเชียงใหม่
+        ตั้งแต่ราคา พื้นที่ติดตั้ง ไปจนถึงเงื่อนไขการเลื่อนวัน
+      </p>
+    </div>
+  </section>
+
+  <Faq showAllLink={false} />
+
+  <section class="section help">
+    <div class="wrap help-inner">
+      <div>
+        <h2 class="h2">ยังไม่เจอคำตอบที่ต้องการ?</h2>
+        <p class="lede">
+          ทักมาคุยกับทีมได้ตลอด 24 ชม. เราช่วยประเมินจำนวนชั่วโมง
+          และออกแบบแพ็กเกจให้เหมาะกับงานของคุณฟรี
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={site.lineUrl} target="_blank" rel="noopener">LINE {site.lineId}</a>
+        <a class="btn btn--ghost" href="/packages">ดูแพ็กเกจและราคา</a>
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .page-hero {
+    background:
+      radial-gradient(90% 130% at 85% 0%, rgb(255 61 127 / 12%), transparent 55%),
+      var(--cream);
+    padding-block: clamp(2.4rem, 5vw, 3.6rem) clamp(1.6rem, 3vw, 2.4rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .crumbs {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .crumbs a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--flash-deep);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-block: 0.7rem 0.9rem;
+  }
+
+  .help {
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+  }
+
+  .help-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .help-inner > div:first-child {
+    max-width: 34rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+</style>

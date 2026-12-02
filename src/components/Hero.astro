@@ -1,0 +1,489 @@
+---
+import { site, eventTypes } from '../data/site';
+import { heroPhotos } from '../lib/media';
+import PhotoSlot from './PhotoSlot.astro';
+---
+
+<section class="hero section--ink" aria-labelledby="hero-title">
+  <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="pill"><span class="pill__dot"></span> เปิดให้บริการแล้ว · เชียงใหม่ และจังหวัดใกล้เคียง</p>
+
+      <h1 class="display" id="hero-title">
+        จับโมเมนต์เด็ด<br />
+        ประทับใจ<span class="accent-word">ชั่วชีวิต</span>
+      </h1>
+
+      <p class="hero-lede">
+        บริการ Photobooth มืออาชีพ ภาพพิมพ์ทันใจใน 10 วินาที
+        พร้อมพร็อพสุดครีเอทีฟ ฉากแบ็กดรอปหลากสไตล์
+        และทีมงานดูแลงานของคุณแบบครบวงจร
+      </p>
+
+      <div class="btn-row">
+        <a class="btn btn--primary" href={site.lineUrl} target="_blank" rel="noopener">
+          จองเลย ฟรี!
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a class="btn btn--outline-light" href="/packages">ดูแพ็กเกจ</a>
+      </div>
+
+      <dl class="stats">
+        {site.stats.map((s) => (
+          <div class="stat">
+            <dt class="visually-hidden">{s.label}</dt>
+            <dd>
+              <span class="stat-value">{s.value}</span>
+              <span class="stat-label">{s.label}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="booth-shell">
+        <div class="booth-head">
+          <span class="booth-lights"><i></i><i></i><i></i></span>
+          <span class="booth-label">PHOTOBOOTH · BOOTH 01</span>
+          <span class="booth-flash">✦</span>
+        </div>
+
+        <div class="strip">
+          <figure class="frame frame--a">
+            <div class="frame-photo photo-a">
+              <PhotoSlot src={heroPhotos.a} alt="" width={1600} height={1000} loading="eager" />
+              <span class="frame-no">01</span>
+            </div>
+            <figcaption>say cheese!</figcaption>
+          </figure>
+          <figure class="frame frame--b">
+            <div class="frame-photo photo-b">
+              <PhotoSlot src={heroPhotos.b} alt="" width={1600} height={1000} loading="eager" />
+              <span class="frame-no">02</span>
+            </div>
+            <figcaption>chiang mai · 2026</figcaption>
+          </figure>
+          <figure class="frame frame--c">
+            <div class="frame-photo photo-c">
+              <PhotoSlot src={heroPhotos.c} alt="" width={1600} height={1000} loading="eager" />
+              <span class="frame-no">03</span>
+            </div>
+            <figcaption>best day ever</figcaption>
+          </figure>
+        </div>
+
+        <div class="booth-foot">
+          <span class="badge-print">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              <rect x="7" y="14" width="10" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+            พิมพ์ภาพใน 10 วิ
+          </span>
+          <span class="badge-ai">✨ AI Background</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...eventTypes, ...eventTypes].map((t) => (
+        <span class="marquee-item">{t}<i>✦</i></span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: 0;
+    isolation: isolate;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .display {
+    color: #fff;
+  }
+
+  .accent-word {
+    display: inline-block;
+    color: var(--flash);
+    position: relative;
+    padding-inline: 0.06em;
+  }
+
+  .accent-word::after {
+    content: '';
+    position: absolute;
+    left: 0.02em;
+    right: 0.02em;
+    bottom: 0.06em;
+    height: 0.11em;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--flash), var(--gold));
+  }
+
+  .hero-lede {
+    max-width: 34rem;
+    color: #e3d5e8;
+    font-size: clamp(1rem, 1.35vw, 1.1rem);
+    line-height: 1.8;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: clamp(1rem, 3vw, 2.4rem);
+    margin: 0.6rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 14%);
+    width: 100%;
+  }
+
+  .stat dd {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: #bda8c6;
+    line-height: 1.35;
+  }
+
+  /* ---------- Booth artwork ---------- */
+
+  .hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding-block: 1rem;
+  }
+
+  .booth-shell {
+    width: min(100%, 25rem);
+    background: linear-gradient(170deg, #2c1033 0%, #1b0820 100%);
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 26px;
+    padding: 1.1rem 1.1rem 1.2rem;
+    box-shadow:
+      0 60px 90px -50px #000,
+      inset 0 1px 0 rgb(255 255 255 / 12%);
+    transform: rotate(-1.5deg);
+    position: relative;
+  }
+
+  .booth-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 80% at 80% 0%, rgb(255 61 127 / 22%), transparent 60%);
+    pointer-events: none;
+  }
+
+  .booth-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.1rem 0.2rem 0.85rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    color: #c9a9d4;
+    font-family: var(--font-display);
+  }
+
+  .booth-lights {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .booth-lights i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6df0a5;
+    box-shadow: 0 0 8px #6df0a5;
+  }
+
+  .booth-lights i:nth-child(2) {
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  .booth-lights i:nth-child(3) {
+    background: var(--flash);
+    box-shadow: 0 0 8px var(--flash);
+  }
+
+  .booth-flash {
+    color: var(--gold);
+    font-size: 0.95rem;
+  }
+
+  .strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    background: #fdfaf5;
+    padding: 0.75rem;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 6%);
+  }
+
+  .frame {
+    margin: 0;
+    background: #fff;
+    padding: 0.42rem 0.42rem 0.3rem;
+    box-shadow: 0 4px 12px -6px rgb(0 0 0 / 45%);
+    transition: transform 0.3s ease;
+  }
+
+  .frame--a {
+    transform: rotate(-1.6deg);
+  }
+
+  .frame--b {
+    transform: rotate(1.2deg);
+  }
+
+  .frame--c {
+    transform: rotate(-0.8deg);
+  }
+
+  .booth-shell:hover .frame--a {
+    transform: rotate(-2.6deg) translateX(-2px);
+  }
+
+  .booth-shell:hover .frame--c {
+    transform: rotate(0.6deg) translateX(2px);
+  }
+
+  .frame-photo {
+    aspect-ratio: 16 / 10;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+
+
+  .frame-no {
+    position: absolute;
+    right: 0.45rem;
+    bottom: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: rgb(255 255 255 / 78%);
+  }
+
+  .photo-a {
+    background:
+      radial-gradient(120% 90% at 20% 20%, rgb(255 255 255 / 35%), transparent 55%),
+      linear-gradient(135deg, #f7c9d6 0%, #e887a8 45%, #8f3a63 100%);
+  }
+
+  .photo-b {
+    background:
+      radial-gradient(90% 90% at 75% 15%, rgb(255 240 200 / 55%), transparent 60%),
+      linear-gradient(160deg, #3b1a4a 0%, #7b3a68 55%, #d98586 100%);
+  }
+
+  .photo-c {
+    background:
+      radial-gradient(100% 100% at 30% 80%, rgb(255 255 255 / 28%), transparent 55%),
+      linear-gradient(120deg, #f3dfb8 0%, #e0a86a 40%, #a45d6f 100%);
+  }
+
+  .frame-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 35%) 0.5px, transparent 0.5px);
+    background-size: 4px 4px;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+  }
+
+  .frame figcaption {
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+    color: #6b5566;
+    padding-top: 0.22rem;
+    text-transform: uppercase;
+  }
+
+  .booth-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.95rem;
+    flex-wrap: wrap;
+  }
+
+  .badge-print,
+  .badge-ai {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #fff;
+    background: rgb(255 255 255 / 9%);
+    border: 1px solid rgb(255 255 255 / 14%);
+    padding: 0.32rem 0.62rem;
+    border-radius: 999px;
+  }
+
+  .badge-print svg {
+    color: var(--gold);
+  }
+
+  .badge-ai {
+    color: #ffd7e6;
+    background: rgb(255 61 127 / 16%);
+    border-color: rgb(255 61 127 / 30%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-glow--a {
+    width: 32rem;
+    height: 32rem;
+    background: #a0348f;
+    top: -14rem;
+    right: -8rem;
+  }
+
+  .hero-glow--b {
+    width: 26rem;
+    height: 26rem;
+    background: #ff3d7f;
+    bottom: -12rem;
+    left: -10rem;
+    opacity: 0.25;
+  }
+
+  /* ---------- Marquee ---------- */
+
+  .marquee {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+    background: rgb(0 0 0 / 18%);
+    overflow: hidden;
+    padding-block: 0.9rem;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 2.5rem;
+    animation: marquee 34s linear infinite;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #d9c4de;
+    white-space: nowrap;
+  }
+
+  .marquee-item i {
+    color: var(--flash);
+    font-style: normal;
+    font-size: 0.7rem;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 940px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .hero-art {
+      order: 2;
+    }
+
+    .booth-shell {
+      transform: rotate(-1deg);
+      max-width: 22rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .strip {
+      gap: 0.55rem;
+    }
+  }
+</style>

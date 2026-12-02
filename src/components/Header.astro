@@ -1,0 +1,225 @@
+---
+import { site, navLinks } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} — หน้าแรก`}>
+      <img
+        class="brand-logo"
+        src="/logo.png"
+        alt="Photobooth Chiangmai"
+        width="480"
+        height="169"
+        fetchpriority="high"
+      />
+    </a>
+
+    <nav class="nav" id="site-nav" data-nav aria-label="เมนูหลัก">
+      <ul class="nav-list">
+        {navLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn--primary btn--sm" href={site.lineUrl} target="_blank" rel="noopener">
+          จองเลย
+        </a>
+      </div>
+    </nav>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+      <span class="visually-hidden">เปิดเมนู</span>
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.6rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    display: block;
+    width: auto;
+    height: 3.35rem;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    font-family: var(--font-display);
+  }
+
+  .brand-name {
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-sub {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.35rem, 1.6vw, 1.35rem);
+  }
+
+  .nav-list a {
+    display: block;
+    padding: 0.45rem 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink-soft);
+    position: relative;
+  }
+
+  .nav-list a::after {
+    content: '';
+    position: absolute;
+    left: 0.35rem;
+    right: 0.35rem;
+    bottom: 0.15rem;
+    height: 2px;
+    background: var(--flash);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  .nav-list a:hover {
+    color: var(--ink);
+  }
+
+  .nav-list a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .btn--sm {
+    padding: 0.72rem 1.25rem;
+    font-size: 0.92rem;
+  }
+
+  .nav-toggle {
+    display: none;
+    width: 2.7rem;
+    height: 2.7rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .bars {
+    display: grid;
+    gap: 4px;
+    justify-items: center;
+  }
+
+  .bars i {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .nav-toggle[aria-expanded='true'] .bars i:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded='true'] .bars i:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded='true'] .bars i:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (max-width: 900px) {
+    .nav-toggle {
+      display: block;
+    }
+
+    .nav {
+      position: fixed;
+      inset: 4.6rem 0 auto 0;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+      padding: 1rem var(--gutter) 1.5rem;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav.is-open {
+      display: flex;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .nav-list a {
+      padding: 0.8rem 0.2rem;
+      font-size: 1.05rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-list a::after {
+      display: none;
+    }
+
+    .nav-cta {
+      margin-top: 0.6rem;
+    }
+
+    .nav-cta .btn {
+      width: 100%;
+    }
+  }
+</style>
