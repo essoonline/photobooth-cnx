@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://essoonline.github.io
+      BASE_PATH: /photobooth-cnx
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3

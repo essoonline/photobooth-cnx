@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://essoonline.github.io',
-  base: '/photobooth-cnx',
+  site: process.env.SITE_URL || 'https://www.xn--m3cgfs6k0bb1d.com',
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'never',
   integrations: [
     sitemap({
