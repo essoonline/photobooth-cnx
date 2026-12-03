@@ -11,7 +11,7 @@
 
 ## Meta title / description
 
-- Title: `Photobooth เชียงใหม่ ราคาเริ่ม 8,900 บาท | งานแต่ง งานบริษัท`
+- Title: `Photobooth เชียงใหม่ ราคาเริ่ม 7,900 บาท | งานแต่ง งานบริษัท`
 - Description: ระบุราคาเริ่มต้น จำนวนชั่วโมง พร็อพ ฉาก และช่องทางจอง LINE
 - แก้ไขได้ที่ด้านบนของ `src/pages/index.astro`
 

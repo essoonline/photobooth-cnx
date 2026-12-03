@@ -12,7 +12,7 @@ export const site = {
   legalName: 'Photobooth Chiangmai by SNAP a FOTO',
   tagline: 'Photobooth เชียงใหม่ ภาพพิมพ์ทันใจใน 10 วินาที',
   description:
-    'เช่า Photobooth เชียงใหม่ สำหรับงานแต่งงาน งานบริษัท และปาร์ตี้ พร็อพ 100+ ชิ้น ฉากหลัง 22 สไตล์ ภาพพิมพ์ไม่จำกัด พร้อมทีมงานดูแลหน้างาน เริ่มต้น 8,900 บาท',
+    'เช่า Photobooth เชียงใหม่ สำหรับงานแต่งงาน งานบริษัท และปาร์ตี้ พร็อพ 100+ ชิ้น ฉากหลัง 22 สไตล์ ภาพพิมพ์ไม่จำกัด พร้อมทีมงานดูแลหน้างาน เริ่มต้น 7,900 บาท',
   url: siteUrl,
   locale: 'th_TH',
   lang: 'th',
@@ -127,7 +127,7 @@ export type Pkg = {
 export const packages: Pkg[] = [
   {
     name: 'เริ่มต้น',
-    price: 8900,
+    price: 7900,
     hours: 2,
     summary: 'เหมาะกับงานเล็ก งานบ้าน หรือปาร์ตี้ส่วนตัวที่อยากได้ภาพสวย ๆ กลับบ้าน',
     features: [
@@ -143,7 +143,7 @@ export const packages: Pkg[] = [
   {
     name: 'ยอดนิยม',
     badge: 'ยอดนิยมที่สุด',
-    price: 10900,
+    price: 8900,
     hours: 3,
     summary: 'ตัวเลือกที่ลูกค้าเลือกมากที่สุด คุ้มที่สุดสำหรับงานแต่งงานและงานบริษัท',
     featured: true,
@@ -159,7 +159,7 @@ export const packages: Pkg[] = [
   },
   {
     name: 'พรีเมียม',
-    price: 12900,
+    price: 9900,
     hours: 4,
     summary: 'สำหรับงานใหญ่ที่แขกเยอะ อยากให้บูธสนุกได้ยาว ๆ ตลอดงาน',
     features: [
